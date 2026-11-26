@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: 'true'
-      - uses: rehanhaider/pelican-to-github-pages@108057f49850f6f75f8240f34ef8ba5f43d0ec1f
+      - uses: rehanhaider/pelican-to-github-pages@v2.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAGES_CNAME: ${{ secrets.DOMAIN_CNAME }}
