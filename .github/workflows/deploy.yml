@@ -1,0 +1,25 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: 'true'
+      - uses: rehanhaider/pelican-to-github-pages@108057f49850f6f75f8240f34ef8ba5f43d0ec1f
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAGES_CNAME: ${{ secrets.DOMAIN_CNAME }}
+        with:
+          GH_PAGES_BRANCH: site
+          PELICAN_THEME_FOLDER: theme
